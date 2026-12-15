@@ -65,7 +65,7 @@ function updateAuthUi(signedIn) {
 }
 async function doSignIn() {
   try { await G.signIn(); toast('已連接 Google'); pull(); }
-  catch (e) { toast(e.message, 4000); if (!G.hasClientId()) openSettings(); }
+  catch (e) { toast(e.message, 4000); }
 }
 G.onAuth(updateAuthUi);
 $('#authBtn').onclick = () => (G.isSignedIn() ? openSettings() : doSignIn());
@@ -79,8 +79,6 @@ async function openSettings() {
   const res = await openForm({
     title: '設定',
     fields: [
-      { name: 'clientId', label: 'Google OAuth Client ID', value: st.clientId || '',
-        placeholder: 'xxxx.apps.googleusercontent.com', hint: '在 Google Cloud Console 建立，步驟見 README' },
       { name: 'anthropicKey', label: 'Claude API Key（AI 排序用，可留空）', type: 'password', value: st.anthropicKey || '',
         placeholder: 'sk-ant-…', hint: '只存在這台裝置的瀏覽器裡，不會同步。留空則用本地規則排序。' },
       { name: 'aiModel', label: 'AI 模型', value: st.aiModel || DEFAULT_MODEL },
@@ -103,10 +101,7 @@ async function openSettings() {
     onRender: root => {
       root.querySelector('#sOut')?.addEventListener('click', () => { G.signOut(); $('#modal').close(); toast('已登出'); });
       root.querySelector('#sSync')?.addEventListener('click', () => { pull(); toast('同步中…'); });
-      root.querySelector('#sIn')?.addEventListener('click', () => {
-        S.saveSettings({ clientId: root.querySelector('#f_clientId').value.trim() });
-        $('#modal').close(); doSignIn();
-      });
+      root.querySelector('#sIn')?.addEventListener('click', () => { $('#modal').close(); doSignIn(); });
       root.querySelector('#sExport').addEventListener('click', () => {
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([S.exportJson()], { type: 'application/json' }));
@@ -120,7 +115,7 @@ async function openSettings() {
   });
   if (!res) return;
   const v = res.values;
-  S.saveSettings({ clientId: v.clientId.trim(), anthropicKey: v.anthropicKey.trim(), aiModel: v.aiModel.trim() || DEFAULT_MODEL });
+  S.saveSettings({ anthropicKey: v.anthropicKey.trim(), aiModel: v.aiModel.trim() || DEFAULT_MODEL });
   toast('設定已儲存');
   Cal.refresh();
 }

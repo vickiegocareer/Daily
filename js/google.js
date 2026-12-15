@@ -1,5 +1,6 @@
 // Google 登入（Google Identity Services token client）+ Calendar / Drive REST 呼叫
-import { getSettings } from './store.js';
+// Client ID 不是機密（每次登入都會出現在網址裡），直接內建，任何裝置打開都不用再設定
+const CLIENT_ID = '540940072936-p704u950aluqsck8cgs6heasggi3em7g.apps.googleusercontent.com';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/calendar.events',        // 讀寫行程
@@ -20,7 +21,7 @@ try {
 } catch { /* ignore */ }
 
 export const isSignedIn = () => !!token && token.expires_at > Date.now();
-export const hasClientId = () => !!getSettings().clientId;
+export const hasClientId = () => true;
 
 function waitForGis() {
   return new Promise((resolve, reject) => {
@@ -35,8 +36,7 @@ function waitForGis() {
 }
 
 async function ensureClient() {
-  const { clientId } = getSettings();
-  if (!clientId) throw new Error('請先到 ⚙ 設定填入 Google OAuth Client ID');
+  const clientId = CLIENT_ID;
   await waitForGis();
   if (!tokenClient || tokenClient._cid !== clientId) {
     tokenClient = google.accounts.oauth2.initTokenClient({ client_id: clientId, scope: SCOPES, callback: () => {} });
