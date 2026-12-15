@@ -1,0 +1,141 @@
+// App 進入點：分頁切換、登入、設定、雲端同步
+import { $, $$, today, prettyDate, toast, debounce, openForm } from './utils.js';
+import * as S from './store.js';
+import * as G from './google.js';
+import * as Cal from './calendar.js';
+import * as Todos from './todos.js';
+import * as Habits from './habits.js';
+import { DEFAULT_MODEL } from './ai.js';
+
+// ---------- 分頁（手機） ----------
+function setTab(name) {
+  $$('#tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  $$('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === name));
+  try { localStorage.setItem('daily.tab', name); } catch { /* ignore */ }
+  if (name === 'habits') Habits.renderStats(); // 圖表在隱藏時無法量尺寸
+}
+$$('#tabbar button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+setTab(localStorage.getItem('daily.tab') || 'calendar');
+
+$('#todayLabel').textContent = prettyDate(today());
+
+// ---------- 同步 ----------
+const pill = $('#syncStatus');
+function setSync(state, text) { pill.className = `sync-pill ${state}`; pill.textContent = text; }
+let syncing = false;
+
+async function pull() {
+  if (!G.isSignedIn() || syncing) return;
+  syncing = true; setSync('busy', '同步中…');
+  try {
+    const remote = await G.downloadData();
+    S.mergeRemote(remote);
+    await G.uploadData(S.exportJson());
+    setSync('ok', '已同步');
+  } catch (e) {
+    setSync('err', '同步失敗'); console.error(e);
+  } finally { syncing = false; }
+}
+const push = debounce(async () => {
+  if (!G.isSignedIn()) return;
+  setSync('busy', '同步中…');
+  try { await G.uploadData(S.exportJson()); setSync('ok', '已同步'); }
+  catch (e) { setSync('err', '同步失敗'); console.error(e); }
+}, 1500);
+
+S.onChange(source => {
+  Todos.render();
+  Habits.render();
+  if (source === 'local') push();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    $('#todayLabel').textContent = prettyDate(today());
+    pull(); Cal.refresh();
+  }
+});
+
+// ---------- 登入 ----------
+function updateAuthUi(signedIn) {
+  $('#authBtn').textContent = signedIn ? '已登入 ✓' : '登入 Google';
+  $('#authBtn').classList.toggle('btn-primary', !signedIn);
+  $('#authBtn').classList.toggle('btn-ghost', signedIn);
+  if (!signedIn) setSync('', '本機');
+}
+async function doSignIn() {
+  try { await G.signIn(); toast('已連接 Google'); pull(); }
+  catch (e) { toast(e.message, 4000); }
+}
+G.onAuth(updateAuthUi);
+$('#authBtn').onclick = () => (G.isSignedIn() ? openSettings() : doSignIn());
+document.addEventListener('app:signin', doSignIn);
+document.addEventListener('app:settings', () => openSettings());
+
+// ---------- 設定 ----------
+$('#settingsBtn').onclick = () => openSettings();
+async function openSettings() {
+  const st = S.getSettings();
+  const res = await openForm({
+    title: '設定',
+    fields: [
+      { name: 'anthropicKey', label: 'Claude API Key（AI 排序用，可留空）', type: 'password', value: st.anthropicKey || '',
+        placeholder: 'sk-ant-…', hint: '只存在這台裝置的瀏覽器裡，不會同步。留空則用本地規則排序。' },
+      { name: 'aiModel', label: 'AI 模型', value: st.aiModel || DEFAULT_MODEL },
+    ],
+    html: `<div class="settings-section">
+        <h4>Google 帳號</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${G.isSignedIn()
+            ? '<button type="button" class="btn btn-ghost btn-sm" id="sSync">立即同步</button><button type="button" class="btn btn-danger btn-sm" id="sOut">登出</button>'
+            : '<button type="button" class="btn btn-primary btn-sm" id="sIn">登入 Google</button>'}
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4>備份</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button type="button" class="btn btn-ghost btn-sm" id="sExport">匯出 JSON</button>
+          <label class="btn btn-ghost btn-sm">匯入 JSON<input type="file" id="sImport" accept="application/json" hidden></label>
+        </div>
+      </div>`,
+    onRender: root => {
+      root.querySelector('#sOut')?.addEventListener('click', () => { G.signOut(); $('#modal').close(); toast('已登出'); });
+      root.querySelector('#sSync')?.addEventListener('click', () => { pull(); toast('同步中…'); });
+      root.querySelector('#sIn')?.addEventListener('click', () => { $('#modal').close(); doSignIn(); });
+      root.querySelector('#sExport').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([S.exportJson()], { type: 'application/json' }));
+        a.download = `daily-backup-${today()}.json`; a.click();
+      });
+      root.querySelector('#sImport').addEventListener('change', async e => {
+        const f = e.target.files[0]; if (!f) return;
+        try { S.importJson(await f.text()); toast('已匯入並合併'); } catch { toast('檔案格式錯誤'); }
+      });
+    },
+  });
+  if (!res) return;
+  const v = res.values;
+  S.saveSettings({ anthropicKey: v.anthropicKey.trim(), aiModel: v.aiModel.trim() || DEFAULT_MODEL });
+  toast('設定已儲存');
+  Cal.refresh();
+}
+
+// ---------- 啟動 ----------
+Cal.init();
+Todos.init();
+Habits.init();
+Todos.render();
+Habits.render();
+updateAuthUi(G.isSignedIn());
+Cal.refresh();
+pull();
+
+// 跨過午夜時自動更新「今天」
+let lastDay = today();
+setInterval(() => {
+  if (today() !== lastDay) { lastDay = today(); $('#todayLabel').textContent = prettyDate(lastDay); Todos.render(); Habits.render(); Cal.refresh(); }
+}, 60_000);
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
