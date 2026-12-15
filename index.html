@@ -10,12 +10,13 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="topbar">
+   <div class="topbar-row">
     <div class="brand">
       <span class="logo">◐</span>
       <div>
@@ -26,8 +27,14 @@
     <div class="topbar-actions">
       <span class="sync-pill" id="syncStatus" title="同步狀態">本機</span>
       <button class="btn btn-ghost" id="authBtn">登入 Google</button>
-      <button class="icon-btn" id="settingsBtn" aria-label="設定">⚙</button>
+      <button class="icon-btn" id="settingsBtn" aria-label="設定">⚙&#xFE0E;</button>
     </div>
+   </div>
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="calendar" class="active"><span>📅</span>行事曆</button>
+      <button data-tab="todos"><span>✅</span>待辦</button>
+      <button data-tab="habits"><span>🌱</span>習慣</button>
+    </nav>
   </header>
 
   <main class="panels" id="panels">
@@ -91,12 +98,6 @@
       </div>
     </section>
   </main>
-
-  <nav class="tabbar" id="tabbar">
-    <button data-tab="calendar" class="active"><span>📅</span>行事曆</button>
-    <button data-tab="todos"><span>✅</span>待辦</button>
-    <button data-tab="habits"><span>🌱</span>習慣</button>
-  </nav>
 
   <!-- 通用對話框 -->
   <dialog id="modal">
