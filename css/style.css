@@ -41,7 +41,9 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; max-width: 100%; overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, canvas { max-width: 100%; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -56,13 +58,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
-.brand { display: flex; align-items: center; gap: 10px; }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 1500px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-actions { flex-shrink: 0; }
 .logo { font-size: 26px; color: var(--primary); }
 .title { font-weight: 700; font-size: 17px; }
 .subtitle { color: var(--muted); font-size: 12px; }
@@ -116,31 +119,50 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #panel-habits { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
-  .panels { grid-template-columns: 1fr; padding: 12px 12px calc(84px + env(safe-area-inset-bottom)); }
-  .panel { display: none; border: none; box-shadow: none; background: transparent; padding: 4px 4px; }
+  .topbar { padding: calc(8px + env(safe-area-inset-top)) 12px 8px; }
+  .panels { grid-template-columns: minmax(0, 1fr); padding: 12px 12px calc(24px + env(safe-area-inset-bottom)); }
+  .panel { display: none; border: none; box-shadow: none; background: transparent; padding: 4px 2px; }
   .panel.active { display: block; }
+  /* 分頁放在頂部（底部容易被手機瀏覽器的工具列蓋住） */
   .tabbar {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: var(--surface); border-top: 1px solid var(--border);
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    display: flex; gap: 4px; margin-top: 8px;
+    background: var(--surface-2); border-radius: 12px; padding: 3px;
   }
   .tabbar button {
-    flex: 1; border: 0; background: none; padding: 6px 0; font-size: 12px; color: var(--muted);
-    display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    flex: 1; min-width: 0; border: 0; background: none; padding: 7px 0; border-radius: 9px;
+    font-size: 14px; color: var(--muted); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
   }
-  .tabbar button span { font-size: 20px; filter: grayscale(1); opacity: .7; }
-  .tabbar button.active { color: var(--primary); font-weight: 700; }
+  .tabbar button span { font-size: 16px; filter: grayscale(1); opacity: .7; }
+  .tabbar button.active { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: var(--shadow); }
   .tabbar button.active span { filter: none; opacity: 1; }
-  #authBtn { padding: 6px 10px; font-size: 13px; }
+  .logo { font-size: 22px; }
+  .title { font-size: 16px; }
   .subtitle { display: none; }
+  .topbar-actions { gap: 6px; }
+  .sync-pill { font-size: 11px; padding: 2px 7px; }
+  #authBtn { padding: 5px 9px; font-size: 13px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .panel-head h2 { font-size: 17px; }
+  /* iOS：輸入框字級小於 16px 時，點擊會自動放大畫面 */
+  input, select, textarea { font-size: 16px !important; }
+  .date-nav { gap: 5px; }
+  .habit { padding: 10px; gap: 8px; }
+  .habit-ctrl { gap: 4px; }
+  .habit-ctrl .val { min-width: 38px; font-size: 13px; }
+  .habit-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- common bits ---------- */
 .date-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
 .date-nav input[type=date] {
-  flex: 1; min-width: 0; padding: 6px 10px; border-radius: 10px;
+  flex: 1 1 0; width: 0; min-width: 0; max-width: 100%; padding: 6px 10px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--surface);
+  -webkit-appearance: none; appearance: none; min-height: 34px; text-align: left;
 }
+/* iOS 的日期/時間欄位有固定最小寬度，強制讓它跟著容器縮 */
+input[type=date], input[type=time] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; }
+input::-webkit-date-and-time-value { text-align: left; }
 .list { display: flex; flex-direction: column; gap: 8px; }
 .empty { color: var(--muted); text-align: center; padding: 22px 8px; font-size: 14px; }
 .seg {
@@ -276,7 +298,7 @@ dialog::backdrop { background: rgba(10, 15, 30, .45); }
 
 /* ---------- toast ---------- */
 .toast {
-  position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
   background: #1d2330; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px;
   opacity: 0; pointer-events: none; transition: all .25s; z-index: 50; max-width: calc(100vw - 32px);
 }
