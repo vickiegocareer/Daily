@@ -1,0 +1,277 @@
+/* =========================================================
+   繪本主題（日系繪本風・可愛簡約・只用淺色底）
+   套用方式：<html data-theme="ehon">
+   ========================================================= */
+
+[data-theme="ehon"] {
+  --ink: #3E3A39;
+  --paper: #FFFCF6;
+  --coral: #F2A497;
+  --yellow: #F6D27A;
+  --mizu: #A8D3E6;
+  --take: #B9DAA5;
+  /* 淺色平塗（不用漸層） */
+  --coral-soft: #FCE6E1;
+  --yellow-soft: #FCF1D2;
+  --mizu-soft: #E5F2F8;
+  --take-soft: #E8F3E1;
+  --sand: #F4EDE1;
+
+  --bg: var(--paper);
+  --surface: var(--paper);
+  --surface-2: var(--sand);
+  --text: var(--ink);
+  --muted: #8C837E;
+  --border: #E7DED0;
+  --primary: var(--coral);
+  --primary-soft: var(--coral-soft);
+  --accent: var(--ink);
+  --accent-soft: var(--yellow);
+  --success: var(--take);
+  --success-soft: var(--take-soft);
+  --danger: #D9705F;
+  --q1: var(--coral); --q2: var(--mizu); --q3: var(--yellow); --q4: var(--sand);
+  --chart-stroke: var(--ink);
+  --chart-stroke-w: 2;
+  --line: 3px solid var(--ink);
+  --line-2: 2.5px solid var(--ink);
+  --radius: 26px;
+  --pop: 3px 3px 0 var(--ink);
+  --shadow: none;
+  color-scheme: light; /* 只用淺色底，深色模式也維持淺色 */
+}
+
+[data-theme="ehon"] body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Huninn", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  letter-spacing: .02em;
+}
+
+/* ---------- 插圖 ---------- */
+[data-theme="ehon"] .illus { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+[data-theme="ehon"] .emo { display: none; }
+[data-theme="ehon"] .illus svg { width: 100%; height: 100%; display: block; overflow: visible; }
+[data-theme="ehon"] .head-ill { width: 40px; height: 40px; margin-right: 6px; }
+[data-theme="ehon"] .head-ill.sm { width: 30px; height: 30px; }
+[data-theme="ehon"] .tab-ill { width: 22px; height: 22px; }
+[data-theme="ehon"] .illus.ill-empty { width: 170px; height: 118px; margin: 0 auto 6px; display: flex; }
+[data-theme="ehon"] .illus.ill-mini { width: 26px; height: 26px; }
+
+/* ---------- 頂部 ---------- */
+[data-theme="ehon"] .topbar {
+  background: var(--paper);
+  backdrop-filter: none;
+  border-bottom: var(--line);
+}
+[data-theme="ehon"] .logo { width: 40px; height: 40px; display: inline-flex; }
+[data-theme="ehon"] .logo .illus { width: 40px; height: 40px; }
+[data-theme="ehon"] .title { font-size: 20px; letter-spacing: .04em; }
+[data-theme="ehon"] .subtitle { color: var(--muted); }
+[data-theme="ehon"] .sync-pill { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700; }
+[data-theme="ehon"] .sync-pill.ok { background: var(--take-soft); color: var(--ink); }
+[data-theme="ehon"] .sync-pill.busy { background: var(--mizu-soft); color: var(--ink); }
+[data-theme="ehon"] .sync-pill.err { background: var(--coral-soft); color: var(--ink); }
+
+/* ---------- 按鈕 ---------- */
+[data-theme="ehon"] .btn {
+  border: var(--line-2); border-radius: 999px; background: var(--paper); color: var(--ink);
+  box-shadow: var(--pop); font-weight: 700; padding: 8px 16px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+[data-theme="ehon"] .btn-sm { padding: 5px 13px; font-size: 14px; }
+[data-theme="ehon"] .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+[data-theme="ehon"] .btn:disabled { opacity: .55; }
+[data-theme="ehon"] .btn-primary { background: var(--coral); color: var(--ink); }
+[data-theme="ehon"] .btn-accent { background: var(--yellow); color: var(--ink); }
+[data-theme="ehon"] .btn-ghost { background: var(--paper); border-color: var(--ink); }
+[data-theme="ehon"] .btn-danger { background: var(--paper); color: var(--danger); border-color: var(--ink); }
+[data-theme="ehon"] .icon-btn {
+  border: var(--line-2); border-radius: 50%; background: var(--paper); color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink); font-weight: 700;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+[data-theme="ehon"] .icon-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+
+/* ---------- 版面卡片 ---------- */
+[data-theme="ehon"] .panel {
+  display: none;
+  background: var(--paper);
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 18px 16px;
+}
+[data-theme="ehon"] .panel.active { display: block; }
+@media (min-width: 761px) {
+  [data-theme="ehon"] .panel { display: block; }
+}
+[data-theme="ehon"] .panel-head h2 { font-size: 20px; display: flex; align-items: center; gap: 4px; letter-spacing: .04em; }
+[data-theme="ehon"] .stats h3 { display: flex; align-items: center; gap: 4px; font-size: 17px; }
+[data-theme="ehon"] .stats { border-top: 3px dashed var(--border); padding-top: 16px; }
+
+/* ---------- 分頁、區段切換 ---------- */
+[data-theme="ehon"] .tabbar {
+  background: var(--paper); border: var(--line); border-radius: 28px; padding: 5px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+[data-theme="ehon"] .tabbar button { border-radius: 21px; color: var(--ink); font-weight: 700; border: 2.5px solid transparent; font-size: 13px; }
+[data-theme="ehon"] .tabbar .tab-icon { filter: none; opacity: 1; }
+[data-theme="ehon"] .tabbar .tab-ill { width: 26px; height: 26px; }
+[data-theme="ehon"] .tabbar button:not(.active) .tab-ill { opacity: .5; }
+[data-theme="ehon"] .tabbar button:not(.active) .tab-label { color: var(--muted); }
+[data-theme="ehon"] .tabbar button.active .tab-ill { animation: eh-pop .35s ease; }
+[data-theme="ehon"] .tabbar button.active { border-color: var(--ink); box-shadow: none; }
+[data-theme="ehon"] .tabbar button[data-tab="calendar"].active { background: var(--mizu); }
+[data-theme="ehon"] .tabbar button[data-tab="todos"].active { background: var(--yellow); }
+[data-theme="ehon"] .tabbar button[data-tab="habits"].active { background: var(--take); }
+
+[data-theme="ehon"] .seg { background: var(--sand); border: var(--line-2); border-radius: 999px; padding: 3px; }
+[data-theme="ehon"] .seg button { border-radius: 999px; color: var(--ink); border: 2.5px solid transparent; font-weight: 600; }
+[data-theme="ehon"] .seg button.active { background: var(--paper); border-color: var(--ink); box-shadow: none; font-weight: 800; }
+
+/* ---------- 輸入框 ---------- */
+[data-theme="ehon"] input:not([type=checkbox]), [data-theme="ehon"] select, [data-theme="ehon"] textarea,
+[data-theme="ehon"] .date-nav input[type=date], [data-theme="ehon"] .quick-add input,
+[data-theme="ehon"] .field input, [data-theme="ehon"] .field select, [data-theme="ehon"] .field textarea {
+  border: var(--line-2); border-radius: 16px; background: #FFFFFF; color: var(--ink); font-family: inherit;
+}
+[data-theme="ehon"] input:focus, [data-theme="ehon"] select:focus, [data-theme="ehon"] textarea:focus {
+  outline: none; box-shadow: 0 0 0 3px var(--yellow);
+}
+[data-theme="ehon"] .date-nav input[type=date] { font-weight: 700; text-align: center; }
+[data-theme="ehon"] ::placeholder { color: #B3AAA3; }
+
+/* ---------- 行事曆 ---------- */
+[data-theme="ehon"] .event {
+  background: var(--mizu-soft); border: var(--line-2); border-left-width: 9px; border-radius: 18px;
+}
+[data-theme="ehon"] .event.now { background: var(--yellow-soft); box-shadow: none; }
+[data-theme="ehon"] .event.now .event-title::after { content: " · 進行中"; font-size: 12px; color: var(--ink); background: var(--yellow); border: 2px solid var(--ink); border-radius: 99px; padding: 0 6px; margin-left: 4px; }
+[data-theme="ehon"] .event.past { opacity: .55; }
+[data-theme="ehon"] .event-time { color: var(--ink); font-weight: 700; }
+[data-theme="ehon"] .connect-card { border: 3px dashed var(--ink); border-radius: 22px; background: var(--paper); color: var(--ink); }
+
+/* ---------- 待辦 ---------- */
+[data-theme="ehon"] .todo { background: var(--paper); border: var(--line-2); border-radius: 18px; padding: 11px 12px; }
+[data-theme="ehon"] .todo .check {
+  width: 26px; height: 26px; border: var(--line-2); border-radius: 9px; background: #fff;
+  transition: transform .15s ease;
+}
+[data-theme="ehon"] .todo .check:checked { background: var(--take); border-color: var(--ink); }
+[data-theme="ehon"] .todo .check:checked::after { color: var(--ink); font-size: 16px; font-weight: 900; }
+[data-theme="ehon"] .todo.done { background: var(--sand); opacity: 1; }
+[data-theme="ehon"] .todo.done .todo-title {
+  color: var(--muted);
+  text-decoration: line-through; text-decoration-color: var(--coral); text-decoration-thickness: 3px;
+}
+[data-theme="ehon"] .todo-meta { color: var(--muted); }
+[data-theme="ehon"] .badge { color: var(--ink); border: 2px solid var(--ink); font-weight: 800; padding: 0 8px; }
+[data-theme="ehon"] .due.overdue { color: var(--danger); }
+[data-theme="ehon"] .ai-reason { color: var(--ink); opacity: .75; }
+[data-theme="ehon"] .ai-note { background: var(--yellow-soft); color: var(--ink); border: 2.5px dashed var(--ink); border-radius: 16px; }
+[data-theme="ehon"] .drag-handle { color: var(--ink); opacity: .5; }
+
+/* ---------- 習慣 ---------- */
+[data-theme="ehon"] .habit { background: var(--paper); border: var(--line-2); border-radius: 18px; }
+[data-theme="ehon"] .habit.done { background: var(--take-soft); }
+[data-theme="ehon"] .habit-sub { color: var(--muted); }
+[data-theme="ehon"] .habit-sub .fire { color: var(--ink); background: var(--yellow); border-radius: 99px; padding: 0 6px; white-space: nowrap; display: inline-block; }
+[data-theme="ehon"] .habit-progress { height: 10px; border: 2px solid var(--ink); background: #fff; margin-top: 6px; }
+[data-theme="ehon"] .habit-progress div { background: var(--mizu); border-radius: 0; }
+[data-theme="ehon"] .habit.done .habit-progress div { background: var(--take); }
+[data-theme="ehon"] .tick {
+  width: 40px; height: 40px; border: var(--line-2); background: #fff; box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+[data-theme="ehon"] .habit.done .tick { background: var(--take); border-color: var(--ink); color: var(--ink); font-weight: 900; }
+[data-theme="ehon"] .tick:active { transform: translate(2px, 2px); box-shadow: none; }
+[data-theme="ehon"] .habit-ctrl .val { color: var(--ink); }
+[data-theme="ehon"] .summary-text { color: var(--muted); }
+[data-theme="ehon"] .ring svg circle:first-child { stroke: var(--sand); }
+[data-theme="ehon"] .ring::after { /* 墨線外框 */
+  content: ""; position: absolute; inset: 1px; border: 2.5px solid var(--ink); border-radius: 50%; pointer-events: none;
+}
+[data-theme="ehon"] .ring::before {
+  content: ""; position: absolute; inset: 14px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--paper); pointer-events: none;
+}
+[data-theme="ehon"] .ring-label { z-index: 1; }
+[data-theme="ehon"] .hcard { background: var(--paper); border: var(--line-2); border-radius: 18px; }
+[data-theme="ehon"] .hcard-rate { color: var(--ink); background: var(--take); border: 2px solid var(--ink); border-radius: 99px; padding: 0 7px; font-size: 12px; }
+[data-theme="ehon"] .hcard-nums { color: var(--muted); }
+[data-theme="ehon"] .heat i { background: var(--sand); border-radius: 4px; }
+[data-theme="ehon"] .heat i.l1 { background: var(--yellow); }
+[data-theme="ehon"] .heat i.l2 { background: var(--mizu); }
+[data-theme="ehon"] .heat i.l3 { background: var(--take); box-shadow: inset 0 0 0 1.5px var(--ink); }
+[data-theme="ehon"] .chart-box { background: #fff; border: var(--line-2); border-radius: 18px; padding: 8px; }
+
+/* ---------- 空狀態 ---------- */
+[data-theme="ehon"] .empty { color: var(--ink); font-size: 15px; padding: 14px 8px 20px; }
+
+/* ---------- 對話框、提示 ---------- */
+[data-theme="ehon"] dialog { background: var(--paper); color: var(--ink); border: var(--line); border-radius: 28px; box-shadow: 6px 6px 0 var(--ink); }
+[data-theme="ehon"] dialog::backdrop { background: rgba(62, 58, 57, .35); }
+[data-theme="ehon"] .field label { color: var(--ink); }
+[data-theme="ehon"] .settings-section { border-top: 3px dashed var(--border); }
+[data-theme="ehon"] .toast { background: var(--yellow); color: var(--ink); border: var(--line-2); border-radius: 999px; font-weight: 700; box-shadow: var(--pop); }
+
+/* =========================================================
+   動畫
+   ========================================================= */
+[data-theme="ehon"] .ill * { transform-box: fill-box; transform-origin: center; }
+
+[data-theme="ehon"] .ill .float { animation: eh-float 3.2s ease-in-out infinite; }
+[data-theme="ehon"] .ill .float-slow { animation: eh-float 4.6s ease-in-out infinite; }
+[data-theme="ehon"] .ill .blink { animation: eh-blink 4.2s infinite; }
+[data-theme="ehon"] .ill .wiggle { animation: eh-wiggle 4s ease-in-out infinite; }
+[data-theme="ehon"] .ill .scribble { animation: eh-scribble 1.1s ease-in-out infinite alternate; }
+[data-theme="ehon"] .ill .sway { transform-origin: 50% 100%; animation: eh-sway 3s ease-in-out infinite alternate; }
+[data-theme="ehon"] .ill .tilt { transform-origin: 80% 60%; animation: eh-tilt 3.4s ease-in-out infinite alternate; }
+[data-theme="ehon"] .ill .fly { animation: eh-fly 2.6s ease-in-out infinite alternate; }
+[data-theme="ehon"] .ill .twinkle { animation: eh-twinkle 2.2s ease-in-out infinite; }
+[data-theme="ehon"] .ill .t2 { animation-delay: .7s; }
+[data-theme="ehon"] .ill .t3 { animation-delay: 1.3s; }
+[data-theme="ehon"] .ill .drop { animation: eh-drop 1.6s ease-in infinite; }
+[data-theme="ehon"] .ill .d2 { animation-delay: .5s; }
+[data-theme="ehon"] .ill .d3 { animation-delay: 1s; }
+[data-theme="ehon"] .ill .grow { transform-origin: 50% 100%; animation: eh-grow 3s ease-in-out infinite; }
+[data-theme="ehon"] .ill .g2 { animation-delay: .25s; }
+[data-theme="ehon"] .ill .g3 { animation-delay: .5s; }
+/* 分頁小圖示保持靜止，避免畫面太吵 */
+[data-theme="ehon"] .tab-ill .ill * { animation: none !important; }
+
+@keyframes eh-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes eh-blink { 0%, 91%, 97%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+@keyframes eh-wiggle {
+  0%, 78%, 100% { transform: rotate(0); }
+  82% { transform: rotate(-9deg); } 86% { transform: rotate(8deg); }
+  90% { transform: rotate(-6deg); } 94% { transform: rotate(4deg); }
+}
+@keyframes eh-scribble { from { transform: translate(0, 0); } to { transform: translate(-3px, 2px); } }
+@keyframes eh-sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes eh-tilt { from { transform: rotate(0); } to { transform: rotate(-10deg); } }
+@keyframes eh-fly { from { transform: translate(0, 0) rotate(0); } to { transform: translate(-6px, 4px) rotate(-4deg); } }
+@keyframes eh-twinkle { 0%, 100% { transform: scale(.75) rotate(0); } 50% { transform: scale(1.1) rotate(20deg); } }
+@keyframes eh-drop { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+@keyframes eh-grow { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.82); } }
+
+/* 切換日期時的彈跳 */
+[data-theme="ehon"] .bounce { animation: eh-bounce .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes eh-bounce {
+  0% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-9px) scale(1.02, .98); }
+  50% { transform: translateY(0) scale(1.03, .95); }
+  72% { transform: translateY(-3px) scale(.99, 1.01); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* 勾選完成時的小彈跳 */
+[data-theme="ehon"] .todo .check:checked, [data-theme="ehon"] .habit.done .tick { animation: eh-pop .35s ease; }
+@keyframes eh-pop { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+/* 支援「減少動態效果」 */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="ehon"] *, [data-theme="ehon"] *::before, [data-theme="ehon"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

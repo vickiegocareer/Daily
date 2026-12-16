@@ -1,18 +1,27 @@
 // 每日行事曆（Google Calendar 讀寫）
-import { $, esc, today, addDays, parseYmd, hhmm, toast, openForm, ymd } from './utils.js';
+import { $, esc, today, addDays, parseYmd, hhmm, toast, openForm, ymd, bounce } from './utils.js';
 import * as G from './google.js';
+import { illus } from './illus.js';
 
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
 let date = today();
 let events = [];
 let loading = false;
 
+function setDate(d) {
+  if (d === date) { bounce($('#calDate')); return; }
+  date = d;
+  $('#calDate').value = date;
+  bounce($('#calDate'), $('#eventList'));
+  refresh();
+}
+
 export function init() {
   $('#calDate').value = date;
-  $('#calDate').onchange = e => { date = e.target.value || today(); refresh(); };
+  $('#calDate').onchange = e => setDate(e.target.value || today());
   document.querySelectorAll('[data-cal-shift]').forEach(b =>
-    b.onclick = () => { date = addDays(date, Number(b.dataset.calShift)); $('#calDate').value = date; refresh(); });
-  $('#calToday').onclick = () => { date = today(); $('#calDate').value = date; refresh(); };
+    b.onclick = () => setDate(addDays(date, Number(b.dataset.calShift))));
+  $('#calToday').onclick = () => setDate(today());
   $('#addEventBtn').onclick = () => editEvent(null);
   G.onAuth(() => refresh());
   // 每分鐘更新「進行中 / 已結束」狀態
@@ -46,7 +55,7 @@ function render() {
   const box = $('#eventList');
   $('#addEventBtn').disabled = !G.isSignedIn();
   if (!G.isSignedIn()) {
-    box.innerHTML = `<div class="connect-card">
+    box.innerHTML = `<div class="connect-card">${illus('connect', 'ill-empty')}
       <p>${G.hasClientId() ? '登入 Google 後即可看到並編輯你的行事曆' : '先到 ⚙ 設定填入 Google Client ID，再登入 Google'}</p>
       <button class="btn btn-primary btn-sm" data-action="${G.hasClientId() ? 'signin' : 'settings'}">
         ${G.hasClientId() ? '登入 Google' : '開啟設定'}</button></div>`;
@@ -55,7 +64,7 @@ function render() {
     return;
   }
   if (loading && !events.length) { box.innerHTML = `<div class="empty">載入中…</div>`; return; }
-  if (!events.length) { box.innerHTML = `<div class="empty">這天沒有行程 🎈<br/>點「＋ 行程」新增</div>`; return; }
+  if (!events.length) { box.innerHTML = `<div class="empty">${illus('emptyCalendar', 'ill-empty')}這天沒有行程，自由自在 ☁️<br/>點「＋ 行程」新增</div>`; return; }
 
   const now = Date.now();
   box.innerHTML = events.map((ev, i) => {
@@ -142,7 +151,7 @@ async function editEvent(ev) {
         await G.insertEvent(calId, body);
       }
       toast(ev ? '已更新，已寫回 Google 日曆' : '已新增到 Google 日曆');
-      if (v.date !== date) { date = v.date; $('#calDate').value = date; }
+      if (v.date !== date) { setDate(v.date); return; }
     }
     refresh();
   } catch (err) { toast(err.message); }

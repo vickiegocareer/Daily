@@ -1,6 +1,6 @@
 // 簡單離線快取：App 本體快取優先，API 一律走網路
-const CACHE = 'daily-v1';
-const ASSETS = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/utils.js', 'js/store.js', 'js/google.js',
+const CACHE = 'daily-v3';
+const ASSETS = ['./', 'index.html', 'css/style.css', 'css/ehon.css', 'js/illus.js', 'js/app.js', 'js/utils.js', 'js/store.js', 'js/google.js',
   'js/calendar.js', 'js/todos.js', 'js/habits.js', 'js/ai.js', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

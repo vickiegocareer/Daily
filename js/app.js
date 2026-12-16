@@ -6,6 +6,10 @@ import * as Cal from './calendar.js';
 import * as Todos from './todos.js';
 import * as Habits from './habits.js';
 import { DEFAULT_MODEL } from './ai.js';
+import { hydrateIllus } from './illus.js';
+
+hydrateIllus();
+const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'ehon';
 
 // ---------- 分頁（手機） ----------
 function setTab(name) {
@@ -14,7 +18,27 @@ function setTab(name) {
   try { localStorage.setItem('daily.tab', name); } catch { /* ignore */ }
   if (name === 'habits') Habits.renderStats(); // 圖表在隱藏時無法量尺寸
 }
-$$('#tabbar button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+$$('#tabbar button').forEach(b => b.onclick = () => { setTab(b.dataset.tab); window.scrollTo({ top: 0 }); });
+
+// 有些手機瀏覽器的底部工具列會蓋在網頁上，量出被蓋住的高度，讓底部分頁往上避開
+function fitBottomBar() {
+  const vv = window.visualViewport;
+  if (!vv || vv.scale > 1.01) return; // 使用者放大畫面時不調整
+  if (isTyping()) return;               // 鍵盤打開時不調整
+  const hidden = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+  document.documentElement.style.setProperty('--vv-bottom', `${Math.min(hidden, 120)}px`);
+}
+// 打字時（鍵盤出現）先把底部分頁藏起來，像一般 App 一樣
+const isTyping = () => document.activeElement?.matches?.('input:not([type=checkbox]):not([type=file]), textarea, select');
+document.addEventListener('focusin', () => document.body.classList.toggle('typing', !!isTyping()));
+document.addEventListener('focusout', () => setTimeout(() => {
+  document.body.classList.toggle('typing', !!isTyping());
+  fitBottomBar();
+}, 100));
+window.visualViewport?.addEventListener('resize', fitBottomBar);
+window.visualViewport?.addEventListener('scroll', fitBottomBar);
+window.addEventListener('orientationchange', () => setTimeout(fitBottomBar, 300));
+fitBottomBar();
 setTab(localStorage.getItem('daily.tab') || 'calendar');
 
 $('#todayLabel').textContent = prettyDate(today());
@@ -79,6 +103,8 @@ async function openSettings() {
   const res = await openForm({
     title: '設定',
     fields: [
+      { name: 'theme', label: '畫面風格', type: 'select', value: currentTheme(),
+        options: [{ value: 'ehon', label: '🎨 繪本（可愛手繪）' }, { value: 'classic', label: '◐ 經典（簡潔）' }] },
       { name: 'anthropicKey', label: 'Claude API Key（AI 排序用，可留空）', type: 'password', value: st.anthropicKey || '',
         placeholder: 'sk-ant-…', hint: '只存在這台裝置的瀏覽器裡，不會同步。留空則用本地規則排序。' },
       { name: 'aiModel', label: 'AI 模型', value: st.aiModel || DEFAULT_MODEL },
@@ -116,6 +142,11 @@ async function openSettings() {
   if (!res) return;
   const v = res.values;
   S.saveSettings({ anthropicKey: v.anthropicKey.trim(), aiModel: v.aiModel.trim() || DEFAULT_MODEL });
+  if (v.theme !== currentTheme()) {
+    try { localStorage.setItem('daily.theme', v.theme); } catch { /* ignore */ }
+    location.reload(); // 重新載入以套用字型、圖表配色
+    return;
+  }
   toast('設定已儲存');
   Cal.refresh();
 }

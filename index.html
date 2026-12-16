@@ -10,7 +10,25 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <script>
+    // 在畫面出現前套用主題，避免閃爍（預設：繪本）
+    (function () {
+      var t; try { t = localStorage.getItem('daily.theme'); } catch (e) {}
+      t = t || 'ehon';
+      document.documentElement.setAttribute('data-theme', t);
+      if (t === 'ehon') {
+        document.querySelector('meta[name=theme-color]').setAttribute('content', '#FFFCF6');
+        var f = document.createElement('link');
+        f.rel = 'stylesheet';
+        f.href = 'https://fonts.googleapis.com/css2?family=Huninn&display=swap';
+        document.head.appendChild(f);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/ehon.css?v=4" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -18,7 +36,7 @@
   <header class="topbar">
    <div class="topbar-row">
     <div class="brand">
-      <span class="logo">◐</span>
+      <span class="logo"><span class="emo">◐</span><span class="illus" data-illus="mascot"></span></span>
       <div>
         <div class="title">Daily</div>
         <div class="subtitle" id="todayLabel"></div>
@@ -30,18 +48,13 @@
       <button class="icon-btn" id="settingsBtn" aria-label="設定">⚙&#xFE0E;</button>
     </div>
    </div>
-    <nav class="tabbar" id="tabbar">
-      <button data-tab="calendar" class="active"><span>📅</span>行事曆</button>
-      <button data-tab="todos"><span>✅</span>待辦</button>
-      <button data-tab="habits"><span>🌱</span>習慣</button>
-    </nav>
   </header>
 
   <main class="panels" id="panels">
     <!-- 行事曆 -->
     <section class="panel" id="panel-calendar" data-panel="calendar">
       <div class="panel-head">
-        <h2>📅 行事曆</h2>
+        <h2><span class="emo">📅</span><span class="illus head-ill" data-illus="clock"></span> 行事曆</h2>
         <button class="btn btn-primary btn-sm" id="addEventBtn">＋ 行程</button>
       </div>
       <div class="date-nav">
@@ -56,7 +69,7 @@
     <!-- 待辦 -->
     <section class="panel" id="panel-todos" data-panel="todos">
       <div class="panel-head">
-        <h2>✅ 待辦事項</h2>
+        <h2><span class="emo">✅</span><span class="illus head-ill" data-illus="notepad"></span> 待辦事項</h2>
         <button class="btn btn-accent btn-sm" id="aiSortBtn" title="依重要性與急迫性排序">✨ AI 排序</button>
       </div>
       <form id="todoQuickAdd" class="quick-add">
@@ -75,7 +88,7 @@
     <!-- 習慣 -->
     <section class="panel" id="panel-habits" data-panel="habits">
       <div class="panel-head">
-        <h2>🌱 習慣養成</h2>
+        <h2><span class="emo">🌱</span><span class="illus head-ill" data-illus="sprout"></span> 習慣養成</h2>
         <button class="btn btn-primary btn-sm" id="addHabitBtn">＋ 習慣</button>
       </div>
       <div class="date-nav">
@@ -87,7 +100,7 @@
       <div class="habit-summary" id="habitSummary"></div>
       <div id="habitList" class="list"></div>
       <div class="stats" id="habitStats">
-        <h3>📊 統計</h3>
+        <h3><span class="emo">📊</span><span class="illus head-ill sm" data-illus="chart"></span> 統計</h3>
         <div class="seg" id="statRange">
           <button data-range="7">7 天</button>
           <button data-range="30" class="active">30 天</button>
@@ -98,6 +111,13 @@
       </div>
     </section>
   </main>
+
+  <!-- 手機版底部分頁 -->
+  <nav class="tabbar" id="tabbar" aria-label="切換頁面">
+    <button data-tab="calendar" class="active"><span class="tab-icon"><span class="emo">📅</span><span class="illus tab-ill" data-illus="clock"></span></span><span class="tab-label">行事曆</span></button>
+    <button data-tab="todos"><span class="tab-icon"><span class="emo">✅</span><span class="illus tab-ill" data-illus="notepad"></span></span><span class="tab-label">待辦</span></button>
+    <button data-tab="habits"><span class="tab-icon"><span class="emo">🌱</span><span class="illus tab-ill" data-illus="sprout"></span></span><span class="tab-label">習慣</span></button>
+  </nav>
 
   <!-- 通用對話框 -->
   <dialog id="modal">

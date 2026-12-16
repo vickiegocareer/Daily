@@ -58,6 +58,18 @@ export function toast(msg, ms = 2600) {
   toast._t = setTimeout(() => el.classList.remove('show'), ms);
 }
 
+// 切換日期時的彈跳效果（尊重「減少動態效果」設定）
+export function bounce(...els) {
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  for (const el of els) {
+    if (!el) continue;
+    el.classList.remove('bounce');
+    void el.offsetWidth; // 重新觸發動畫
+    el.classList.add('bounce');
+    el.addEventListener('animationend', () => el.classList.remove('bounce'), { once: true });
+  }
+}
+
 export function debounce(fn, ms) {
   let t;
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };

@@ -2,6 +2,7 @@
 import { $, $$, esc, uid, today, relDay, ymd, toast, openForm } from './utils.js';
 import * as S from './store.js';
 import { aiSort } from './ai.js';
+import { illus } from './illus.js';
 
 const Q_LABEL = { 1: '重要緊急', 2: '重要', 3: '緊急', 4: '其他' };
 let filter = 'today';
@@ -47,7 +48,7 @@ export function render() {
   } else note.classList.add('hidden');
 
   if (!list.length) {
-    box.innerHTML = `<div class="empty">${filter === 'done' ? '還沒有完成的項目' : '目前沒有待辦 🎉'}</div>`;
+    box.innerHTML = `<div class="empty">${illus('emptyTodos', 'ill-empty')}${filter === 'done' ? '還沒有完成的項目，一起加油' : '今天的待辦都清空了！'}</div>`;
     return;
   }
   box.innerHTML = list.map(t => {

@@ -1,6 +1,7 @@
 // 習慣追蹤：打勾型 / 數值型（如喝水 8 杯）、連續天數、統計圖表
-import { $, $$, esc, uid, today, addDays, parseYmd, ymd, prettyDate, toast, openForm } from './utils.js';
+import { $, $$, esc, uid, today, addDays, parseYmd, ymd, prettyDate, toast, openForm, bounce } from './utils.js';
 import * as S from './store.js';
+import { illus } from './illus.js';
 
 let date = today();
 let range = 30;
@@ -10,15 +11,20 @@ const target = h => (h.type === 'count' ? Number(h.target) || 1 : 1);
 export const isDone = (h, d) => S.getLog(d, h.id) >= target(h);
 const startOf = h => h.startDate || ymd(new Date(h.createdAt || Date.now()));
 
+function setDate(d) {
+  if (d > today()) { toast('還不能記錄未來的日子'); $('#habitDate').value = date; return; }
+  const changed = d !== date;
+  date = d;
+  $('#habitDate').value = date;
+  bounce($('#habitDate'), ...(changed ? [$('#habitSummary'), $('#habitList')] : []));
+  if (changed) render();
+}
+
 export function init() {
   $('#habitDate').value = date;
-  $('#habitDate').onchange = e => { date = e.target.value || today(); render(); };
-  $$('[data-habit-shift]').forEach(b => b.onclick = () => {
-    const next = addDays(date, Number(b.dataset.habitShift));
-    if (next > today()) { toast('還不能記錄未來的日子'); return; }
-    date = next; $('#habitDate').value = date; render();
-  });
-  $('#habitToday').onclick = () => { date = today(); $('#habitDate').value = date; render(); };
+  $('#habitDate').onchange = e => setDate(e.target.value || today());
+  $$('[data-habit-shift]').forEach(b => b.onclick = () => setDate(addDays(date, Number(b.dataset.habitShift))));
+  $('#habitToday').onclick = () => setDate(today());
   $('#addHabitBtn').onclick = () => edit(null);
   $$('#statRange button').forEach(b => b.onclick = () => {
     range = Number(b.dataset.range);
@@ -54,7 +60,7 @@ export function render() {
   renderSummary(doneN, hs.length);
 
   if (!hs.length) {
-    box.innerHTML = `<div class="empty">還沒有習慣項目<br/>試試「11 點前睡覺」「閱讀 20 分鐘」「喝水 8 杯」</div>`;
+    box.innerHTML = `<div class="empty">${illus('emptyHabits', 'ill-empty')}還沒有習慣項目，種下第一顆種子吧<br/>試試「11 點前睡覺」「閱讀 20 分鐘」「喝水 8 杯」</div>`;
     renderStats();
     return;
   }
@@ -124,7 +130,7 @@ function renderSummary(doneN, total) {
       <div class="ring-label">${doneN}/${total}<small>完成</small></div>
     </div>
     <div class="summary-text">
-      <div><strong>${label}</strong> 完成 ${doneN} 項${total && doneN === total ? '，全部達成 🎉' : total ? `，還差 ${total - doneN} 項` : ''}</div>
+      <div><strong>${label}</strong> 完成 ${doneN} 項${total && doneN === total ? `，全部達成 ${illus('celebrate', 'ill-mini')}` : total ? `，還差 ${total - doneN} 項` : ''}</div>
       <div>全勤連續 <strong>${perfect}</strong> 天</div>
     </div>`;
 }
@@ -179,11 +185,14 @@ function drawChart(days, counts, totals) {
   const data = {
     labels,
     datasets: [
-      { type: 'bar', label: '完成項目', data: counts, backgroundColor: c('--success'), borderRadius: 4, maxBarThickness: 22 },
+      { type: 'bar', label: '完成項目', data: counts, backgroundColor: c('--success'), borderRadius: 4, maxBarThickness: 22,
+        borderColor: c('--chart-stroke') || 'transparent', borderWidth: Number(c('--chart-stroke-w')) || 0, borderSkipped: false },
       { type: 'line', label: '習慣總數', data: totals, borderColor: c('--muted'), borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5, stepped: true },
     ],
   };
   if (chart) { chart.data = data; chart.update(); return; }
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.weight = 600;
   chart = new Chart($('#dailyChart'), {
     data,
     options: {
