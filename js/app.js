@@ -1,12 +1,12 @@
 // App 進入點：分頁切換、登入、設定、雲端同步
-import { $, $$, today, prettyDate, toast, debounce, openForm } from './utils.js?v=9';
-import * as S from './store.js?v=9';
-import * as G from './google.js?v=9';
-import * as Cal from './calendar.js?v=9';
-import * as Todos from './todos.js?v=9';
-import * as Habits from './habits.js?v=9';
-import { DEFAULT_MODEL } from './ai.js?v=9';
-import { hydrateIllus } from './illus.js?v=9';
+import { $, $$, today, prettyDate, toast, debounce, openForm } from './utils.js?v=10';
+import * as S from './store.js?v=10';
+import * as G from './google.js?v=10';
+import * as Cal from './calendar.js?v=10';
+import * as Todos from './todos.js?v=10';
+import * as Habits from './habits.js?v=10';
+import { DEFAULT_MODEL } from './ai.js?v=10';
+import { hydrateIllus } from './illus.js?v=10';
 
 hydrateIllus();
 const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'ehon';

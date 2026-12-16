@@ -1,7 +1,7 @@
 // 習慣追蹤：打勾型 / 數值型（如喝水 8 杯）、連續天數、統計圖表
-import { $, $$, esc, uid, today, addDays, parseYmd, ymd, prettyDate, toast, openForm, bounce } from './utils.js?v=9';
-import * as S from './store.js?v=9';
-import { illus } from './illus.js?v=9';
+import { $, $$, esc, uid, today, addDays, parseYmd, ymd, prettyDate, toast, openForm, bounce } from './utils.js?v=10';
+import * as S from './store.js?v=10';
+import { illus } from './illus.js?v=10';
 
 let date = today();
 let range = 30;
