@@ -119,7 +119,7 @@
   background: var(--paper); border: var(--line); border-radius: 28px; padding: 5px;
   box-shadow: 4px 4px 0 var(--ink);
 }
-[data-theme="ehon"] .tabbar button { border-radius: 21px; color: var(--ink); font-weight: 700; border: 2.5px solid transparent; font-size: 13px; }
+[data-theme="ehon"] .tabbar button { border-radius: 999px; color: var(--ink); font-weight: 700; border: 2.5px solid transparent; font-size: 14px; }
 [data-theme="ehon"] .tabbar .tab-icon { filter: none; opacity: 1; }
 [data-theme="ehon"] .tabbar button:not(.active) .tab-ill { opacity: .5; }
 [data-theme="ehon"] .tabbar button:not(.active) .tab-label { color: var(--muted); }

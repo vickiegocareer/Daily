@@ -41,7 +41,7 @@
 }
 
 :root {
-  --tabbar-h: 60px;
+  --tabbar-h: 58px;
   /* 與螢幕底部的距離：底部安全區 + 瀏覽器工具列遮住的高度（由 JS 量測） */
   --tabbar-gap: calc(10px + env(safe-area-inset-bottom, 0px) + var(--vv-bottom, 0px));
 }
@@ -144,8 +144,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   }
   .tabbar button {
     flex: 1; min-width: 0; border: 0; background: none; padding: 0; border-radius: 15px;
-    font-size: 12px; line-height: 1.2; color: var(--muted); cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 14px; line-height: 1.2; color: var(--muted); cursor: pointer;
+    display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px;
+    box-sizing: border-box; height: 100%; white-space: nowrap; overflow: hidden;
   }
   .tabbar .tab-icon {
     font-size: 20px; line-height: 1; filter: grayscale(1); opacity: .65;
