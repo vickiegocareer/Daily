@@ -51,12 +51,16 @@
 /* ---------- 插圖 ---------- */
 [data-theme="ehon"] .illus { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
 [data-theme="ehon"] .emo { display: none; }
-[data-theme="ehon"] .illus svg { width: 100%; height: 100%; display: block; overflow: visible; }
-[data-theme="ehon"] .head-ill { width: 40px; height: 40px; margin-right: 6px; }
-[data-theme="ehon"] .head-ill.sm { width: 30px; height: 30px; }
-[data-theme="ehon"] .tab-ill { width: 22px; height: 22px; }
+/* 尺寸一律用固定像素（iPhone 的瀏覽器遇到百分比的 SVG 可能會畫不出來） */
+[data-theme="ehon"] .illus { flex: none; }
+[data-theme="ehon"] .illus svg { display: block; overflow: visible; flex: none; }
+[data-theme="ehon"] .head-ill, [data-theme="ehon"] .head-ill svg { width: 40px; height: 40px; }
+[data-theme="ehon"] .head-ill { margin-right: 6px; }
+[data-theme="ehon"] .head-ill.sm, [data-theme="ehon"] .head-ill.sm svg { width: 30px; height: 30px; }
+[data-theme="ehon"] .tab-ill, [data-theme="ehon"] .tab-ill svg { width: 26px; height: 26px; }
 [data-theme="ehon"] .illus.ill-empty { width: 170px; height: 118px; margin: 0 auto 6px; display: flex; }
-[data-theme="ehon"] .illus.ill-mini { width: 26px; height: 26px; }
+[data-theme="ehon"] .illus.ill-empty svg { width: 170px; height: 118px; }
+[data-theme="ehon"] .illus.ill-mini, [data-theme="ehon"] .illus.ill-mini svg { width: 26px; height: 26px; }
 
 /* ---------- 頂部 ---------- */
 [data-theme="ehon"] .topbar {
@@ -65,7 +69,7 @@
   border-bottom: var(--line);
 }
 [data-theme="ehon"] .logo { width: 40px; height: 40px; display: inline-flex; }
-[data-theme="ehon"] .logo .illus { width: 40px; height: 40px; }
+[data-theme="ehon"] .logo .illus, [data-theme="ehon"] .logo .illus svg { width: 40px; height: 40px; }
 [data-theme="ehon"] .title { font-size: 20px; letter-spacing: .04em; }
 [data-theme="ehon"] .subtitle { color: var(--muted); }
 [data-theme="ehon"] .sync-pill { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700; }
@@ -117,7 +121,6 @@
 }
 [data-theme="ehon"] .tabbar button { border-radius: 21px; color: var(--ink); font-weight: 700; border: 2.5px solid transparent; font-size: 13px; }
 [data-theme="ehon"] .tabbar .tab-icon { filter: none; opacity: 1; }
-[data-theme="ehon"] .tabbar .tab-ill { width: 26px; height: 26px; }
 [data-theme="ehon"] .tabbar button:not(.active) .tab-ill { opacity: .5; }
 [data-theme="ehon"] .tabbar button:not(.active) .tab-label { color: var(--muted); }
 [data-theme="ehon"] .tabbar button.active .tab-ill { animation: eh-pop .35s ease; }

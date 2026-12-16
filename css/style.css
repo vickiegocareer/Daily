@@ -147,7 +147,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
     font-size: 12px; line-height: 1.2; color: var(--muted); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   }
-  .tabbar .tab-icon { font-size: 20px; line-height: 1; filter: grayscale(1); opacity: .65; display: inline-flex; }
+  .tabbar .tab-icon {
+    font-size: 20px; line-height: 1; filter: grayscale(1); opacity: .65;
+    display: flex; align-items: center; justify-content: center; height: 26px; flex: none;
+  }
+  .tabbar .tab-label { display: block; line-height: 1.2; }
   .tabbar button.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
   .tabbar button.active .tab-icon { filter: none; opacity: 1; }
   body.typing .tabbar { display: none; }

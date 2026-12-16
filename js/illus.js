@@ -135,8 +135,17 @@ export const ILLUS = { mascot, clock, notepad, sprout, chart, emptyCalendar, emp
 // 產生插圖標記；經典主題中會被 CSS 隱藏
 export const illus = (name, cls = '') => `<span class="illus ${cls}">${ILLUS[name] || ''}</span>`;
 
+// 各位置的插圖尺寸（直接寫在 SVG 上，iPhone 的 Safari / Chrome 才不會把百分比尺寸算成 0）
+const SIZE = { 'tab-ill': 26, 'head-ill': 40, 'logo-ill': 40 };
+
 export function hydrateIllus(root = document) {
   root.querySelectorAll('[data-illus]').forEach(el => {
-    if (!el.dataset.done) { el.innerHTML = ILLUS[el.dataset.illus] || ''; el.dataset.done = '1'; }
+    if (el.dataset.done) return;
+    el.innerHTML = ILLUS[el.dataset.illus] || '';
+    el.dataset.done = '1';
+    let px = el.classList.contains('sm') ? 30 : null;
+    for (const [cls, size] of Object.entries(SIZE)) if (!px && el.classList.contains(cls)) px = size;
+    const svg = el.querySelector('svg');
+    if (svg && px) { svg.setAttribute('width', px); svg.setAttribute('height', px); }
   });
 }
