@@ -1,7 +1,7 @@
 // 每日行事曆（Google Calendar 讀寫）
-import { $, esc, today, addDays, parseYmd, hhmm, toast, openForm, ymd, bounce, prettyDate } from './utils.js';
-import * as G from './google.js';
-import { illus } from './illus.js';
+import { $, esc, today, addDays, parseYmd, hhmm, toast, openForm, ymd, bounce, prettyDate } from './utils.js?v=9';
+import * as G from './google.js?v=9';
+import { illus } from './illus.js?v=9';
 
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];

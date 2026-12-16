@@ -1,8 +1,8 @@
 // 待辦事項：新增 / 編輯 / 刪除 / 勾選劃掉 / 拖曳排序 / AI 排序
-import { $, $$, esc, uid, today, relDay, ymd, toast, openForm } from './utils.js';
-import * as S from './store.js';
-import { aiSort } from './ai.js';
-import { illus } from './illus.js';
+import { $, $$, esc, uid, today, relDay, ymd, toast, openForm } from './utils.js?v=9';
+import * as S from './store.js?v=9';
+import { aiSort } from './ai.js?v=9';
+import { illus } from './illus.js?v=9';
 
 const Q_LABEL = { 1: '重要緊急', 2: '重要', 3: '緊急', 4: '其他' };
 let filter = 'today';

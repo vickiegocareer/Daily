@@ -1,7 +1,7 @@
 // 習慣追蹤：打勾型 / 數值型（如喝水 8 杯）、連續天數、統計圖表
-import { $, $$, esc, uid, today, addDays, parseYmd, ymd, prettyDate, toast, openForm, bounce } from './utils.js';
-import * as S from './store.js';
-import { illus } from './illus.js';
+import { $, $$, esc, uid, today, addDays, parseYmd, ymd, prettyDate, toast, openForm, bounce } from './utils.js?v=9';
+import * as S from './store.js?v=9';
+import { illus } from './illus.js?v=9';
 
 let date = today();
 let range = 30;
@@ -208,7 +208,8 @@ function drawChart(days, counts, totals) {
 }
 
 // ---------- 新增 / 編輯 ----------
-const ICONS = ['⭐', '😴', '📖', '🏃', '💧', '🧘', '🥗', '✍️', '🎸', '💊', '🚭', '🌅', '📵', '🧹', '💰'];
+const ICONS = ['⭐', '😌', '📓', '😴', '🌅', '💧', '📖', '🏃', '🚶', '🧘', '🥗', '🍎', '💊', '🦷', '✍️',
+  '🗣️', '💻', '🎸', '🎨', '💰', '🧹', '🌱', '📵', '🚭', '🙏', '❤️', '😊'];
 
 async function edit(h) {
   const res = await openForm({
@@ -217,7 +218,9 @@ async function edit(h) {
     fields: [
       { name: 'name', label: '名稱', value: h?.name || '', required: true, placeholder: '例如：11 點前睡覺' },
       { name: 'icon', label: '圖示', type: 'select', value: h?.icon || '⭐', row: 'a',
-        options: ICONS.map(i => ({ value: i, label: i })) },
+        options: [...ICONS.map(i => ({ value: i, label: i })),
+          // 舊習慣用了清單外的圖示時保留
+          ...(h?.icon && !ICONS.includes(h.icon) ? [{ value: h.icon, label: h.icon }] : [])] },
       { name: 'type', label: '類型', type: 'select', value: h?.type || 'check', row: 'a',
         options: [{ value: 'check', label: '打勾（做到/沒做到）' }, { value: 'count', label: '次數 / 數值' }] },
       { name: 'target', label: '每日目標', type: 'number', value: h?.target ?? 8, min: 0.1, step: 'any', row: 'b' },

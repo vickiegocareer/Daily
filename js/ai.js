@@ -1,7 +1,7 @@
 // AI 排序：Claude API（瀏覽器直連，API Key 只存在這台裝置）
 // 沒有設定 API Key 時，改用本地的「艾森豪矩陣」規則排序。
-import { getSettings } from './store.js';
-import { today, diffDays } from './utils.js';
+import { getSettings } from './store.js?v=9';
+import { today, diffDays } from './utils.js?v=9';
 
 const SDK_URL = 'https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.6.0/+esm';
 export const DEFAULT_MODEL = 'claude-opus-5-5';

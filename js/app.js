@@ -1,12 +1,12 @@
 // App 進入點：分頁切換、登入、設定、雲端同步
-import { $, $$, today, prettyDate, toast, debounce, openForm } from './utils.js';
-import * as S from './store.js';
-import * as G from './google.js';
-import * as Cal from './calendar.js';
-import * as Todos from './todos.js';
-import * as Habits from './habits.js';
-import { DEFAULT_MODEL } from './ai.js';
-import { hydrateIllus } from './illus.js';
+import { $, $$, today, prettyDate, toast, debounce, openForm } from './utils.js?v=9';
+import * as S from './store.js?v=9';
+import * as G from './google.js?v=9';
+import * as Cal from './calendar.js?v=9';
+import * as Todos from './todos.js?v=9';
+import * as Habits from './habits.js?v=9';
+import { DEFAULT_MODEL } from './ai.js?v=9';
+import { hydrateIllus } from './illus.js?v=9';
 
 hydrateIllus();
 const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'ehon';
@@ -152,14 +152,14 @@ async function openSettings() {
 }
 
 // ---------- 啟動 ----------
-Cal.init();
-Todos.init();
-Habits.init();
-Todos.render();
-Habits.render();
-updateAuthUi(G.isSignedIn());
-Cal.refresh();
-pull();
+// 每個區塊各自啟動，其中一個出錯也不會拖垮其他區塊
+const safely = (name, fn) => { try { const r = fn(); r?.catch?.(e => console.error(name, e)); } catch (e) { console.error(name, e); } };
+safely('calendar', () => Cal.init());
+safely('todos', () => { Todos.init(); Todos.render(); });
+safely('habits', () => { Habits.init(); Habits.render(); });
+safely('auth', () => updateAuthUi(G.isSignedIn()));
+safely('calendar', () => Cal.refresh());
+safely('sync', () => pull());
 
 // 跨過午夜時自動更新「今天」
 let lastDay = today();
