@@ -193,6 +193,47 @@ input::-webkit-date-and-time-value { text-align: left; }
 .seg button.active { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: var(--shadow); }
 
 /* ---------- calendar ---------- */
+/* 月曆 */
+.month-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.month-label { flex: 1; text-align: center; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.month {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px;
+  margin-bottom: 14px; container-type: inline-size; touch-action: pan-y;
+}
+.month .dow { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0 6px; }
+.month .day {
+  position: relative; min-width: 0; min-height: 48px; padding: 4px 2px 5px;
+  border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.month .day:hover { background: var(--surface-2); }
+.month .day.out { color: var(--muted); opacity: .45; }
+.month .day.we:not(.out) .num { color: var(--muted); }
+.month .num {
+  width: 28px; height: 28px; line-height: 28px; border-radius: 50%; text-align: center;
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.month .day.today .num { color: var(--primary); font-weight: 800; }
+.month .day.sel .num { background: var(--primary); color: #fff; font-weight: 700; }
+.month .dots { display: flex; gap: 3px; height: 6px; }
+.month .dots i { width: 6px; height: 6px; border-radius: 50%; }
+.month .chips { display: none; width: 100%; flex-direction: column; gap: 2px; }
+.month .chip {
+  display: block; font-size: 11px; line-height: 1.35; padding: 0 4px; border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
+}
+.month .more { font-size: 11px; color: var(--muted); text-align: left; padding-left: 4px; }
+/* 欄位夠寬（電腦）時，格子內直接顯示行程標題 */
+@container (min-width: 520px) {
+  .month .day { min-height: 84px; align-items: stretch; }
+  .month .num { align-self: center; }
+  .month .dots { display: none; }
+  .month .chips { display: flex; }
+}
+.day-head { font-weight: 700; font-size: 15px; margin: 0 2px 8px; }
+
 .event {
   display: flex; gap: 12px; padding: 10px 12px; border-radius: 12px;
   background: var(--surface-2); cursor: pointer; border-left: 4px solid var(--primary);

@@ -27,8 +27,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=5" />
-  <link rel="stylesheet" href="css/ehon.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/ehon.css?v=6" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -57,12 +57,14 @@
         <h2><span class="emo">📅</span><span class="illus head-ill" data-illus="clock"></span> 行事曆</h2>
         <button class="btn btn-primary btn-sm" id="addEventBtn">＋ 行程</button>
       </div>
-      <div class="date-nav">
-        <button class="icon-btn" data-cal-shift="-1" aria-label="前一天">‹</button>
-        <input type="date" id="calDate" />
-        <button class="icon-btn" data-cal-shift="1" aria-label="後一天">›</button>
+      <div class="month-nav">
+        <button class="icon-btn" data-cal-shift="-1" aria-label="上個月">‹</button>
+        <div class="month-label" id="calMonth" aria-live="polite"></div>
+        <button class="icon-btn" data-cal-shift="1" aria-label="下個月">›</button>
         <button class="btn btn-ghost btn-sm" id="calToday">今天</button>
       </div>
+      <div class="month" id="calGrid" role="grid" aria-label="月曆"></div>
+      <div class="day-head" id="calDayHead"></div>
       <div id="eventList" class="list"></div>
     </section>
 
